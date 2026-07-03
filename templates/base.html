@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}文章管理{% endblock %}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --line: #d8dee7;
+      --text: #17202a;
+      --muted: #697586;
+      --brand: #1769aa;
+      --brand-dark: #0f4f82;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: var(--brand-dark); }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .topbar-inner, .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: 16px;
+    }
+    .brand {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .page { padding: 28px 0 48px; }
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .button, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border: 1px solid var(--brand);
+      border-radius: 6px;
+      background: var(--brand);
+      color: #fff;
+      padding: 0 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .button:hover, button:hover { background: var(--brand-dark); color: #fff; }
+    .button.secondary {
+      border-color: var(--line);
+      background: #fff;
+      color: var(--text);
+    }
+    .button.danger {
+      border-color: var(--danger);
+      background: var(--danger);
+    }
+    .inline-form { display: inline; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--text);
+      font: inherit;
+      background: #fff;
+    }
+    textarea { resize: vertical; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .field { margin-bottom: 16px; }
+    .help, .meta { color: var(--muted); font-size: 14px; }
+    .errorlist {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--danger);
+    }
+    .article-list { display: grid; gap: 12px; }
+    .article-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px;
+    }
+    .article-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .content {
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+    .auth-card {
+      width: min(420px, 100%);
+      margin: 64px auto;
+    }
+    @media (max-width: 720px) {
+      .page-head, .article-row, .search {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+      .row-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'article-list' %}">文章管理</a>
+      <div class="nav-actions">
+        {% if user.is_authenticated %}
+          <span>{{ user.username }}</span>
+          <form class="inline-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="button secondary" type="submit">退出</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

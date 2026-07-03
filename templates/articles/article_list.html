@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}文章列表 - 文章管理{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>文章列表</h1>
+      <p class="help">查看文章标题和内容摘要，进入详情后可以编辑或删除。</p>
+    </div>
+    <a class="button" href="{% url 'article-create' %}">新增文章</a>
+  </div>
+
+  <form class="search" method="get">
+    <input type="text" name="q" value="{{ request.GET.q }}" placeholder="按标题搜索">
+    <button type="submit">搜索</button>
+  </form>
+
+  <section class="article-list">
+    {% for article in articles %}
+      <article class="article-row">
+        <div>
+          <h2 class="article-title">
+            <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+          </h2>
+          <div class="meta">
+            作者：{{ article.author }} · 更新：{{ article.updated_at|date:"Y-m-d H:i" }}
+          </div>
+          <p>{{ article.content|truncatechars:120 }}</p>
+        </div>
+        <div class="row-actions">
+          <a class="button secondary" href="{{ article.get_absolute_url }}">查看</a>
+          <a class="button secondary" href="{% url 'article-update' article.pk %}">编辑</a>
+          <a class="button danger" href="{% url 'article-delete' article.pk %}">删除</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="panel">
+        <h2>还没有文章</h2>
+        <p class="help">先新增一篇文章，页面就会展示标题和内容。</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}
